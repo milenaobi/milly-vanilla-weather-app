@@ -262,3 +262,26 @@ function getWorldNews() {
 
 // Run the World News function immediately when the app loads!
 getWorldNews();
+
+// --- RETRO VISITOR COUNTER LOGIC ---
+function updateVisitorCounter() {
+  let counterElement = document.querySelector("#visitor-counter");
+  if (!counterElement) return;
+
+  // Free public counter API (automatically creates & increments your unique namespace)
+  fetch("https://counterapi.dev")
+    .then(function (response) {
+      return response.json();
+    })
+    .then(function (data) {
+      // Pad with leading zeros for a classic 6-digit retro look (e.g., 000042)
+      let formattedCount = String(data.count).padStart(6, "0");
+      counterElement.innerHTML = formattedCount;
+    })
+    .catch(function () {
+      counterElement.innerHTML = "000001";
+    });
+}
+
+updateVisitorCounter();
+
