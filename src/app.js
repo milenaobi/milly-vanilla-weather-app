@@ -262,28 +262,3 @@ function getWorldNews() {
 
 // Run the World News function immediately when the app loads!
 getWorldNews();
-// --- RETRO VISITOR COUNTER LOGIC ---
-function updateVisitorCounter() {
-  let counterElement = document.querySelector("#visitor-counter");
-  if (!counterElement) return;
-
-  fetch("https://mileshilliard.com")
-    .then(function (response) {
-      return response.json();
-    })
-    .then(function (data) {
-      let count = data.value || data.count || 1;
-      counterElement.innerHTML = String(count).padStart(6, "0");
-    })
-    .catch(function (error) {
-      console.log("Counter API fallback:", error);
-      // Local fallback so you can see it increment in your browser if an ad-blocker blocks the API
-      let localCount = Number(localStorage.getItem("radio_views") || 0) + 1;
-      localStorage.setItem("radio_views", localCount);
-      counterElement.innerHTML = String(localCount).padStart(6, "0");
-    });
-}
-
-updateVisitorCounter();
-
-
